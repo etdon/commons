@@ -33,10 +33,11 @@ public class ByteBuffer {
      *
      * @param value the <code>byte</code> value
      */
-    public void put(final byte value) {
+    public ByteBuffer put(final byte value) {
 
         this.ensureSize(1);
         this.buffer[this.size++] = value;
+        return this;
 
     }
 
@@ -46,10 +47,10 @@ public class ByteBuffer {
      *
      * @param values the <code>byte</code> values
      */
-    public void put(final byte... values) {
+    public ByteBuffer put(final byte... values) {
 
         if (values.length == 0)
-            return;
+            return this;
 
         this.ensureSize(values.length);
         if (this.byteOrder == ByteOrder.LITTLE_ENDIAN) {
@@ -59,6 +60,7 @@ public class ByteBuffer {
             for (int i = values.length - 1; i >= 0; i--)
                 this.buffer[this.size++] = values[i];
         }
+        return this;
 
     }
 
@@ -68,9 +70,9 @@ public class ByteBuffer {
      *
      * @param value the <code>boolean</code> value
      */
-    public void put(final boolean value) {
+    public ByteBuffer put(final boolean value) {
 
-        this.put((byte) (value ? 1 : 0));
+        return this.put((byte) (value ? 1 : 0));
 
     }
 
@@ -79,9 +81,9 @@ public class ByteBuffer {
      *
      * @param value the <code>char</code> value
      */
-    public void put(final char value) {
+    public ByteBuffer put(final char value) {
 
-        this.put((byte) value);
+        return this.put((byte) value);
 
     }
 
@@ -91,12 +93,12 @@ public class ByteBuffer {
      *
      * @param value the <code>short</code> value
      */
-    public void put(final short value) {
+    public ByteBuffer put(final short value) {
 
         final byte[] buffer = new byte[Short.BYTES];
         for (int i = 0; i < Short.BYTES; i++)
             buffer[i] = (byte) ((value >>> (i * 8)) & 0xFF);
-        this.put(buffer);
+        return this.put(buffer);
 
     }
 
@@ -106,12 +108,12 @@ public class ByteBuffer {
      *
      * @param value the <code>int</code> value
      */
-    public void put(final int value) {
+    public ByteBuffer put(final int value) {
 
         final byte[] buffer = new byte[Integer.BYTES];
         for (int i = 0; i < Integer.BYTES; i++)
             buffer[i] = (byte) ((value >>> (i * 8)) & 0xFF);
-        this.put(buffer);
+        return this.put(buffer);
 
     }
 
@@ -121,13 +123,13 @@ public class ByteBuffer {
      *
      * @param value the <code>float</code> value
      */
-    public void put(final float value) {
+    public ByteBuffer put(final float value) {
 
         final int floatBits = Float.floatToIntBits(value);
         final byte[] buffer = new byte[Float.BYTES];
         for (int i = 0; i < Float.BYTES; i++)
             buffer[i] = (byte) ((floatBits >>> (i * 8)) & 0xFF);
-        this.put(buffer);
+        return this.put(buffer);
 
     }
 
@@ -137,12 +139,12 @@ public class ByteBuffer {
      *
      * @param value the <code>long</code> value
      */
-    public void put(final long value) {
+    public ByteBuffer put(final long value) {
 
         final byte[] buffer = new byte[Long.BYTES];
         for (int i = 0; i < Long.BYTES; i++)
             buffer[i] = (byte) ((value >>> (i * 8)) & 0xFF);
-        this.put(buffer);
+        return this.put(buffer);
 
     }
 
@@ -152,13 +154,13 @@ public class ByteBuffer {
      *
      * @param value the <code>double</code> value
      */
-    public void put(final double value) {
+    public ByteBuffer put(final double value) {
 
         final long doubleBits = Double.doubleToLongBits(value);
         final byte[] buffer = new byte[Double.BYTES];
         for (int i = 0; i < Double.BYTES; i++)
             buffer[i] = (byte) ((doubleBits >>> (i * 8)) & 0xFF);
-        this.put(buffer);
+        return this.put(buffer);
 
     }
 
@@ -168,11 +170,12 @@ public class ByteBuffer {
      * @param index the index
      * @param value the value
      */
-    public void set(final int index, final byte value) {
+    public ByteBuffer set(final int index, final byte value) {
 
         if (this.buffer.length <= index)
             throw Exceptional.of(RuntimeException.class, "Cannot size index '{}' for buffer with length '{}'.", index, this.buffer.length);
         this.buffer[index] = value;
+        return this;
 
     }
 
@@ -227,10 +230,11 @@ public class ByteBuffer {
      *
      * @param byteOrder the byte order
      */
-    public void setByteOrder(final ByteOrder byteOrder) {
+    public ByteBuffer setByteOrder(final ByteOrder byteOrder) {
 
         Preconditions.checkNotNull(byteOrder);
         this.byteOrder = byteOrder;
+        return this;
 
     }
 
