@@ -13,14 +13,14 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 public class AnnotatedTraitTest {
 
     @Test
-    public void isEligible_Present_Success() {
+    public void isEligible_Present_True() {
 
         assertTrue(AnnotatedTrait.of(TestAnnotation.class).isEligible(Inner.class));
 
     }
 
     @Test
-    public void isEligible_Missing_Failure() throws NoSuchMethodException {
+    public void isEligible_Missing_False() throws NoSuchMethodException {
 
         assertFalse(AnnotatedTrait.of(TestAnnotation.class).isEligible(Inner.class.getDeclaredMethod("method")));
 

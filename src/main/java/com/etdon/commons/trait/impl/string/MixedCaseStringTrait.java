@@ -4,7 +4,9 @@ import com.etdon.commons.trait.Trait;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * {@link Trait} that is eligible for character sequences containing both upper and lower case characters.
+ * {@link Trait} that is eligible for character sequences containing both upper and lower case characters. <code>null</code>
+ * or 0-length inputs are accepted but always return <code>false</code>. The {@link MixedCaseStringTrait#isEligible(CharSequence)}
+ * implementation returns immediately once an upper and lower case character have been found in the input sequence.
  */
 public final class MixedCaseStringTrait implements Trait<CharSequence> {
 

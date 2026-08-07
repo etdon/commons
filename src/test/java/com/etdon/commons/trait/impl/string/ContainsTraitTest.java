@@ -11,47 +11,54 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  */
 public class ContainsTraitTest {
 
-    @Test
-    public void isEligible_Example_Success() {
+    private static final String INPUT = "Hello World!";
 
-        final String input = "Hello World!";
-        final String target = "World";
-        assertTrue(Strings.checkTraits(input, StringTrait.CONTAINS.apply(target)));
+    @Test
+    public void isEligible_Present_True() {
+
+        assertTrue(Strings.checkTraits(INPUT, StringTrait.contains("World")));
 
     }
 
     @Test
-    public void isEligible_Example_Failure() {
+    public void isEligible_IgnoreCaseExample_True() {
 
-        final String input = "Hello World!";
-        final String target = "Planet";
-        assertFalse(Strings.checkTraits(input, StringTrait.CONTAINS.apply(target)));
+        assertTrue(Strings.checkTraits(INPUT, StringTrait.contains("world", true)));
 
     }
 
     @Test
-    public void isEligible_Beginning_Success() {
+    public void isEligible_NotPresent_False() {
 
-        final String input = "Hello World!";
-        final String target = "He";
-        assertTrue(Strings.checkTraits(input, StringTrait.CONTAINS.apply(target)));
+        assertFalse(Strings.checkTraits(INPUT, StringTrait.contains("Planet")));
 
     }
 
     @Test
-    public void isEligible_Ending_Success() {
+    public void isEligible_CaseMismatch_False() {
 
-        final String input = "Hello World!";
-        final String target = "d!";
-        assertTrue(Strings.checkTraits(input, StringTrait.CONTAINS.apply(target)));
+        assertFalse(Strings.checkTraits(INPUT, StringTrait.contains("world")));
 
     }
 
     @Test
-    public void isEligible_Equal_Success() {
+    public void isEligible_Beginning_True() {
 
-        final String input = "Hello World!";
-        assertTrue(Strings.checkTraits(input, StringTrait.CONTAINS.apply(input)));
+        assertTrue(Strings.checkTraits(INPUT, StringTrait.contains("He")));
+
+    }
+
+    @Test
+    public void isEligible_Ending_True() {
+
+        assertTrue(Strings.checkTraits(INPUT, StringTrait.contains("d!")));
+
+    }
+
+    @Test
+    public void isEligible_FullMatch_True() {
+
+        assertTrue(Strings.checkTraits(INPUT, StringTrait.contains(INPUT)));
 
     }
 
