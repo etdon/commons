@@ -420,6 +420,29 @@ public class ByteReader {
     }
 
     /**
+     * Returns the length of the internal byte array. This method simply calls {@link ByteReader#getLength()} so
+     * consider calling it directly instead.
+     *
+     * @return the internal byte array length
+     */
+    public int getSize() {
+
+        return this.getLength();
+
+    }
+
+    /**
+     * Returns the length of the internal byte array.
+     *
+     * @return the internal byte array length
+     */
+    public int getLength() {
+
+        return this.bytes.length;
+
+    }
+
+    /**
      * Creates a new byte reader for the provided byte array using {@link ByteOrder#LITTLE_ENDIAN}.
      *
      * @param bytes the byte array

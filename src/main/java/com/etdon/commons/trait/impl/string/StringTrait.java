@@ -17,6 +17,7 @@ public final class StringTrait {
     public static final Trait<CharSequence> LOWER_CASE = new LowerCaseStringTrait();
     public static final Trait<CharSequence> UPPER_CASE = new UpperCaseStringTrait();
     public static final Trait<CharSequence> MIXED_CASE = new MixedCaseStringTrait();
+    public static final Trait<CharSequence> NUMERIC = new NumericStringTrait();
 
     public static Trait<CharSequence> contains(@Nullable final CharSequence target) {
 

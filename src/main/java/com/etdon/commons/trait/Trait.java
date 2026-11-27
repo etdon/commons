@@ -17,4 +17,15 @@ public interface Trait<T> {
      */
     boolean isEligible(@Nullable final T input);
 
+    /**
+     * Creates a wrapper that returns the opposite of the actual eligibility check result.
+     *
+     * @return the eligibility inverting wrapper
+     */
+    default Trait<T> invert() {
+
+        return (input) -> !this.isEligible(input);
+
+    }
+
 }
