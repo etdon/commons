@@ -43,6 +43,14 @@ public class VariableLengthTest {
     }
 
     @Test
+    public void readUnsigned_LastByteOverflow() {
+
+        final byte[] input = {(byte) 0x80, (byte) 0x80, (byte) 0x80, (byte) 0x80, (byte) 0x80, (byte) 0x80, (byte) 0x80, (byte) 0x80, (byte) 0x80, (byte) 0x03};
+        assertThrows(IllegalStateException.class, () -> VariableLength.readUnsigned(input));
+
+    }
+
+    @Test
     public void unsigned_RoundTrip_Success() {
 
         final long[] values = {0, 1, 127, 128, 255, 300, 16384, Integer.MAX_VALUE, Long.MAX_VALUE, -1};
@@ -137,6 +145,14 @@ public class VariableLengthTest {
     public void readSigned_Overlong_Throws() {
 
         final byte[] input = {(byte) 0x80, (byte) 0x80, (byte) 0x80, (byte) 0x80, (byte) 0x80, (byte) 0x80, (byte) 0x80, (byte) 0x80, (byte) 0x80, (byte) 0x80, (byte) 0x80};
+        assertThrows(IllegalStateException.class, () -> VariableLength.readSigned(input));
+
+    }
+
+    @Test
+    public void readSigned_LastByteOverflow_Throws() {
+
+        final byte[] input = {(byte) 0x80, (byte) 0x80, (byte) 0x80, (byte) 0x80, (byte) 0x80, (byte) 0x80, (byte) 0x80, (byte) 0x80, (byte) 0x80, (byte) 0x03};
         assertThrows(IllegalStateException.class, () -> VariableLength.readSigned(input));
 
     }

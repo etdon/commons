@@ -53,6 +53,7 @@ public final class VariableLength {
             result |= (long) (current & SEGMENT_MASK) << shift;
             shift += SHIFT;
         } while ((current & CONTINUATION_BIT) != 0);
+        Preconditions.checkState(shift != 70 || (current & 0xFE) == 0, "Invalid input: the encoded value exceeds the maximum length of a long.");
 
         return result;
 
@@ -62,6 +63,8 @@ public final class VariableLength {
      * Peeks a buffer of up to 10 bytes from the provided <code>ByteReader</code> before decoding it as a variable
      * length integer and skipping the actual amount of bytes the encoded value had. If the remaining size of the
      * <code>ByteReader</code> is <code>0</code> this method returns <code>0</code> instantly.
+     * <p>
+     * TODO: Padding is legal with LEB128, size calculation can't work using #sizeUnsigned.
      *
      * @param byteReader the byte reader to read from
      * @return the decoded value
@@ -137,6 +140,7 @@ public final class VariableLength {
             result |= (long) (current & SEGMENT_MASK) << shift;
             shift += SHIFT;
         } while ((current & CONTINUATION_BIT) != 0);
+        Preconditions.checkState(shift != 70 || current == 0x00 || current == 0x7F, "Invalid input: the encoded value exceeds the maximum length of a long.");
 
         if (shift < Long.SIZE && (current & SIGN_BIT) != 0)
             result |= -(1L << shift);
@@ -149,6 +153,8 @@ public final class VariableLength {
      * Peeks a buffer of up to 10 bytes from the provided <code>ByteReader</code> before decoding it as a variable
      * length integer and skipping the actual amount of bytes the encoded value had. If the remaining size of the
      * <code>ByteReader</code> is <code>0</code> this method returns <code>0</code> instantly.
+     * <p>
+     * TODO: Padding is legal with LEB128, size calculation can't work using #sizeSigned.
      *
      * @param byteReader the byte reader to read from
      * @return the decoded value
