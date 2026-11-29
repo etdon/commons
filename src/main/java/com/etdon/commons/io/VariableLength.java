@@ -23,7 +23,7 @@ public final class VariableLength {
     private static final byte CONTINUATION_BIT = (byte) 0b1000_0000;
     /**
      * The sign bit is the second high-order bit of the last byte in the sequence if the value ends abnormally and
-     * indicates wherever or not the value is negative.
+     * indicates whether the value is negative.
      */
     private static final byte SIGN_BIT = 0b0100_0000;
     /**
