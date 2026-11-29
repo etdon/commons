@@ -1,6 +1,7 @@
 package com.etdon.commons.io;
 
 import com.etdon.commons.conditional.Preconditions;
+import org.jetbrains.annotations.NotNullByDefault;
 
 /**
  * Provides methods to decode and encode signed and unsigned integers in the LEB128 encoding format. Integers encoded
@@ -9,6 +10,7 @@ import com.etdon.commons.conditional.Preconditions;
  * <p>
  * This implementation currently does <b>not</b> support {@link java.math.BigInteger} values.
  */
+@NotNullByDefault
 public final class VariableLength {
 
     /**
@@ -57,6 +59,25 @@ public final class VariableLength {
     }
 
     /**
+     * Peeks a buffer of up to 10 bytes from the provided <code>ByteReader</code> before decoding it as a variable
+     * length integer and skipping the actual amount of bytes the encoded value had. If the remaining size of the
+     * <code>ByteReader</code> is <code>0</code> this method returns <code>0</code> instantly.
+     *
+     * @param byteReader the byte reader to read from
+     * @return the decoded value
+     */
+    public static long readUnsigned(final ByteReader byteReader) {
+
+        if (byteReader.getLength() - byteReader.getOffset() == 0)
+            return 0;
+
+        final long value = readUnsigned(byteReader.peekBytes(Math.min(10, (byteReader.getLength() - byteReader.getOffset()))));
+        byteReader.skip(sizeUnsigned(value));
+        return value;
+
+    }
+
+    /**
      * Encodes the provided unsigned input into a variable length byte array. The size of the byte array is trimmed to
      * exact needs.
      *
@@ -79,6 +100,18 @@ public final class VariableLength {
         } while (input != 0);
 
         return byteBuffer.get();
+
+    }
+
+    /**
+     * Calculates the encoded byte size for the provided input.
+     *
+     * @param input the input
+     * @return the encoded byte size
+     */
+    public static int sizeUnsigned(final long input) {
+
+        return (70 - Long.numberOfLeadingZeros(input | 1)) / 7;
 
     }
 
@@ -113,6 +146,25 @@ public final class VariableLength {
     }
 
     /**
+     * Peeks a buffer of up to 10 bytes from the provided <code>ByteReader</code> before decoding it as a variable
+     * length integer and skipping the actual amount of bytes the encoded value had. If the remaining size of the
+     * <code>ByteReader</code> is <code>0</code> this method returns <code>0</code> instantly.
+     *
+     * @param byteReader the byte reader to read from
+     * @return the decoded value
+     */
+    public static long readSigned(final ByteReader byteReader) {
+
+        if (byteReader.getLength() - byteReader.getOffset() == 0)
+            return 0;
+
+        final long value = readSigned(byteReader.peekBytes(Math.min(10, (byteReader.getLength() - byteReader.getOffset()))));
+        byteReader.skip(sizeSigned(value));
+        return value;
+
+    }
+
+    /**
      * Encodes the provided signed input into a variable length byte array. The size of the byte array is trimmed to
      * exact needs.
      *
@@ -139,6 +191,18 @@ public final class VariableLength {
         }
 
         return byteBuffer.get();
+
+    }
+
+    /**
+     * Calculates the encoded byte size for the provided input.
+     *
+     * @param input the input
+     * @return the encoded byte size
+     */
+    public static int sizeSigned(final long input) {
+
+        return (71 - Long.numberOfLeadingZeros(input ^ (input >> 63))) / 7;
 
     }
 

@@ -47,7 +47,7 @@ public class ByteReader {
      */
     public void skip(final int count) {
 
-        Preconditions.checkState(this.offset + count < this.bytes.length, "The provided byte count ({}) added to the internal offset ({}) is too large for the internal byte array (length: {})", count, this.offset, this.bytes.length);
+        Preconditions.checkState(this.offset + count <= this.bytes.length, "The provided byte count ({}) added to the internal offset ({}) is too large for the internal byte array (length: {})", count, this.offset, this.bytes.length);
         this.offset += count;
 
     }
@@ -59,7 +59,7 @@ public class ByteReader {
      */
     public void jump(final int offset) {
 
-        Preconditions.checkState(offset < this.bytes.length, "The provided offset ({}) is too large for the internal byte array (length: {}).", offset, this.bytes.length);
+        Preconditions.checkState(offset <= this.bytes.length, "The provided offset ({}) is too large for the internal byte array (length: {}).", offset, this.bytes.length);
         this.offset = offset;
 
     }
@@ -138,7 +138,10 @@ public class ByteReader {
     public byte readOffsetByte(final int offset) {
 
         Preconditions.checkState(this.offset + offset < this.bytes.length);
-        return this.bytes[this.offset += offset];
+        final byte value = this.bytes[this.offset + offset];
+        this.offset += offset + 1;
+
+        return value;
 
     }
 
@@ -378,9 +381,9 @@ public class ByteReader {
     public long peekOffsetLong(int offset) {
 
         if (this.byteOrder == ByteOrder.LITTLE_ENDIAN) {
-            return (long) this.peekOffsetInteger(offset += 4) & 0xFFFFFFFFL | ((long) this.peekOffsetInteger(offset) << 32);
+            return (long) this.peekOffsetInteger(offset) & 0xFFFFFFFFL | ((long) this.peekOffsetInteger(offset + 4) << 32);
         } else {
-            return ((long) this.peekOffsetInteger(offset += 4) << 32) | (long) this.peekOffsetInteger(offset) & 0xFFFFFFFFL;
+            return ((long) this.peekOffsetInteger(offset) << 32) | (long) this.peekOffsetInteger(offset + 4) & 0xFFFFFFFFL;
         }
 
     }
