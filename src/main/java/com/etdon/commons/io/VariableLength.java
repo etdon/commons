@@ -81,28 +81,22 @@ public final class VariableLength {
     }
 
     /**
-     * Encodes the provided unsigned input into a variable length byte array. The size of the byte array is trimmed to
-     * exact needs.
+     * Encodes the provided unsigned input into a variable length byte array.
      *
      * @param input the input
      * @return the encoded byte array
      */
     public static byte[] writeUnsigned(long input) {
 
-        if (input == 0)
-            return new byte[1];
-
-        final ByteBuffer byteBuffer = ByteBuffer.size(10);
-        byte current;
-        do {
-            current = (byte) (input & SEGMENT_MASK);
+        final byte[] buffer = new byte[sizeUnsigned(input)];
+        final int last = buffer.length - 1;
+        for (int i = 0; i < last; i++) {
+            buffer[i] = (byte) ((input & SEGMENT_MASK) | CONTINUATION_BIT);
             input >>>= SHIFT;
-            if (input != 0)
-                current |= CONTINUATION_BIT;
-            byteBuffer.put(current);
-        } while (input != 0);
+        }
+        buffer[last] = (byte) (input & SEGMENT_MASK);
 
-        return byteBuffer.get();
+        return buffer;
 
     }
 
@@ -171,32 +165,22 @@ public final class VariableLength {
     }
 
     /**
-     * Encodes the provided signed input into a variable length byte array. The size of the byte array is trimmed to
-     * exact needs.
+     * Encodes the provided signed input into a variable length byte array.
      *
      * @param input the input
      * @return the encoded byte array
      */
     public static byte[] writeSigned(long input) {
 
-        if (input == 0)
-            return new byte[1];
-
-        final ByteBuffer byteBuffer = ByteBuffer.size(10);
-        boolean more = true;
-        byte current;
-        while (more) {
-            current = (byte) (input & SEGMENT_MASK);
+        final byte[] buffer = new byte[sizeSigned(input)];
+        final int last = buffer.length - 1;
+        for (int i = 0; i < last; i++) {
+            buffer[i] = (byte) ((input & SEGMENT_MASK) | CONTINUATION_BIT);
             input >>= SHIFT;
-            if ((input == 0 && (current & SIGN_BIT) == 0) || (input == -1 && (current & SIGN_BIT) != 0)) {
-                more = false;
-            } else {
-                current |= CONTINUATION_BIT;
-            }
-            byteBuffer.put(current);
         }
+        buffer[last] = (byte) (input & SEGMENT_MASK);
 
-        return byteBuffer.get();
+        return buffer;
 
     }
 
