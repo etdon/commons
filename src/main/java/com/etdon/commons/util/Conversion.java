@@ -8,7 +8,7 @@ import com.etdon.commons.conditional.Preconditions;
 public final class Conversion {
 
     /**
-     * Converts the provided long to a byte array storing it in big endian format.
+     * Converts the provided long to a byte array storing it in big-endian order.
      *
      * @param input the input
      * @return the byte array
@@ -24,7 +24,7 @@ public final class Conversion {
     }
 
     /**
-     * Converts the provided byte array to a long reading it in big endian format.
+     * Converts the provided byte array to a long reading it in big-endian order.
      *
      * @param input the input
      * @return the byte array

@@ -11,7 +11,7 @@ import java.util.Arrays;
  * primitive types.
  */
 @NotNullByDefault
-public class ByteBuffer {
+public final class ByteBuffer {
 
     private ByteOrder byteOrder = ByteOrder.LITTLE_ENDIAN;
     private byte[] buffer;

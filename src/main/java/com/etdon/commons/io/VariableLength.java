@@ -3,12 +3,14 @@ package com.etdon.commons.io;
 import com.etdon.commons.conditional.Preconditions;
 import org.jetbrains.annotations.NotNullByDefault;
 
+import java.math.BigInteger;
+
 /**
  * Provides methods to decode and encode signed and unsigned integers in the LEB128 encoding format. Integers encoded
  * in this format are commonly referred to as "VarInts" and are often used to achieve lossless data compression in
  * scenarios where values are expected to be relatively small compared to the maximum value of their respective type.
  * <p>
- * This implementation currently does <b>not</b> support {@link java.math.BigInteger} values.
+ * This implementation currently does <b>not</b> support {@link BigInteger} values.
  */
 @NotNullByDefault
 public final class VariableLength {
@@ -63,8 +65,6 @@ public final class VariableLength {
      * Peeks a buffer of up to 10 bytes from the provided <code>ByteReader</code> before decoding it as a variable
      * length integer and skipping the actual amount of bytes the encoded value had. If the remaining size of the
      * <code>ByteReader</code> is <code>0</code> this method returns <code>0</code> instantly.
-     * <p>
-     * TODO: Padding is legal with LEB128, size calculation can't work using #sizeUnsigned.
      *
      * @param byteReader the byte reader to read from
      * @return the decoded value
@@ -74,8 +74,11 @@ public final class VariableLength {
         if (byteReader.getLength() - byteReader.getOffset() == 0)
             return 0;
 
-        final long value = readUnsigned(byteReader.peekBytes(Math.min(10, (byteReader.getLength() - byteReader.getOffset()))));
-        byteReader.skip(sizeUnsigned(value));
+        final byte[] buffer = byteReader.peekBytes(Math.min(10, (byteReader.getLength() - byteReader.getOffset())));
+        final long value = readUnsigned(buffer);
+        final int size = sizeUnsigned(value);
+        byteReader.skip((buffer[size - 1] & CONTINUATION_BIT) == 0 ? size : sizeEncoded(buffer));
+
         return value;
 
     }
@@ -147,8 +150,6 @@ public final class VariableLength {
      * Peeks a buffer of up to 10 bytes from the provided <code>ByteReader</code> before decoding it as a variable
      * length integer and skipping the actual amount of bytes the encoded value had. If the remaining size of the
      * <code>ByteReader</code> is <code>0</code> this method returns <code>0</code> instantly.
-     * <p>
-     * TODO: Padding is legal with LEB128, size calculation can't work using #sizeSigned.
      *
      * @param byteReader the byte reader to read from
      * @return the decoded value
@@ -158,8 +159,11 @@ public final class VariableLength {
         if (byteReader.getLength() - byteReader.getOffset() == 0)
             return 0;
 
-        final long value = readSigned(byteReader.peekBytes(Math.min(10, (byteReader.getLength() - byteReader.getOffset()))));
-        byteReader.skip(sizeSigned(value));
+        final byte[] buffer = byteReader.peekBytes(Math.min(10, (byteReader.getLength() - byteReader.getOffset())));
+        final long value = readSigned(buffer);
+        final int size = sizeSigned(value);
+        byteReader.skip((buffer[size - 1] & CONTINUATION_BIT) == 0 ? size : sizeEncoded(buffer));
+
         return value;
 
     }
@@ -193,6 +197,20 @@ public final class VariableLength {
     public static int sizeSigned(final long input) {
 
         return (71 - Long.numberOfLeadingZeros(input ^ (input >> 63))) / 7;
+
+    }
+
+    /**
+     * Needed to determine the actual size of an encoded variable length integer input because of potential padding.
+     * Only call this method if the input already decoded successfully (to ensure a terminating byte is present).
+     */
+    private static int sizeEncoded(final byte[] input) {
+
+        int size = 0;
+        while ((input[size] & CONTINUATION_BIT) != 0)
+            size++;
+
+        return size + 1;
 
     }
 

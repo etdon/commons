@@ -8,7 +8,7 @@ import org.jetbrains.annotations.NotNullByDefault;
  * Read methods advance the internal offset while peek methods leave it untouched.
  */
 @NotNullByDefault
-public class ByteReader {
+public final class ByteReader {
 
     private ByteOrder byteOrder = ByteOrder.LITTLE_ENDIAN;
     private final byte[] bytes;
