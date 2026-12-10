@@ -3,14 +3,12 @@ package com.etdon.commons.io;
 import com.etdon.commons.conditional.Preconditions;
 import org.jetbrains.annotations.NotNullByDefault;
 
-import java.math.BigInteger;
-
 /**
  * Provides methods to decode and encode signed and unsigned integers in the LEB128 encoding format. Integers encoded
  * in this format are commonly referred to as "VarInts" and are often used to achieve lossless data compression in
  * scenarios where values are expected to be relatively small compared to the maximum value of their respective type.
  * <p>
- * This implementation currently does <b>not</b> support {@link BigInteger} values.
+ * This implementation currently does <b>not</b> support {@link java.math.BigInteger} values.
  */
 @NotNullByDefault
 public final class VariableLength {
