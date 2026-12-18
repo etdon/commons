@@ -1,5 +1,6 @@
 package com.etdon.commons.io;
 
+import com.etdon.commons.io.codec.VariableLength;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;

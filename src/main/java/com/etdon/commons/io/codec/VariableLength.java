@@ -1,6 +1,7 @@
-package com.etdon.commons.io;
+package com.etdon.commons.io.codec;
 
 import com.etdon.commons.conditional.Preconditions;
+import com.etdon.commons.io.ByteReader;
 import org.jetbrains.annotations.NotNullByDefault;
 
 /**

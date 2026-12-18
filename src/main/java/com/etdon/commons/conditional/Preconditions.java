@@ -16,11 +16,11 @@ public final class Preconditions {
     private static final String DEFAULT_CHECK_ARGUMENT_MESSAGE = "Argument expression was false.";
 
     /**
-     * Throws a {@link NullPointerException} if the provided reference is <code>null</code>.
+     * Throws a {@link NullPointerException} if the provided reference is {@code null}.
      *
      * @param reference the reference
      * @param <T>       the reference type
-     * @throws NullPointerException if the provided reference is <code>null</code>
+     * @throws NullPointerException if the provided reference is {@code null}
      */
     @Contract("null -> fail")
     public static <T> void checkNotNull(@Nullable final T reference) throws NullPointerException {
@@ -31,13 +31,29 @@ public final class Preconditions {
     }
 
     /**
-     * Throws a {@link NullPointerException} with the provided message if the provided reference is <code>null</code>.
+     * Throws a {@link NullPointerException} with the provided message if the provided reference is {@code null}.
+     *
+     * @param reference the reference
+     * @param message   the message
+     * @param <T>       the reference type
+     * @throws NullPointerException if the provided reference is {@code null}
+     */
+    @Contract("null, _ -> fail")
+    public static <T> void checkNotNull(@Nullable final T reference, @Nullable final String message) throws NullPointerException {
+
+        if (reference == null)
+            throw new NullPointerException(message != null ? message : DEFAULT_CHECK_NOT_NULL_MESSAGE);
+
+    }
+
+    /**
+     * Throws a {@link NullPointerException} with the provided message if the provided reference is {@code null}.
      *
      * @param reference the reference
      * @param message   the message
      * @param values    the message placeholder values
      * @param <T>       the reference type
-     * @throws NullPointerException if the provided reference is <code>null</code>
+     * @throws NullPointerException if the provided reference is {@code null}
      */
     @Contract("null, _, _ -> fail")
     public static <T> void checkNotNull(@Nullable final T reference, @Nullable final String message, @NotNull final Object... values) throws NullPointerException {
@@ -48,11 +64,11 @@ public final class Preconditions {
     }
 
     /**
-     * Throws an {@link IllegalArgumentException} if the provided reference is not <code>null</code>.
+     * Throws an {@link IllegalArgumentException} if the provided reference is not {@code null}.
      *
      * @param reference the reference
      * @param <T>       the reference type
-     * @throws IllegalArgumentException if the provided reference is not <code>null</code>
+     * @throws IllegalArgumentException if the provided reference is not {@code null}
      */
     @Contract("!null -> fail")
     public static <T> void checkNull(@Nullable final T reference) throws IllegalArgumentException {
@@ -63,13 +79,29 @@ public final class Preconditions {
     }
 
     /**
-     * Throws an {@link IllegalArgumentException} with the provided message if the provided reference is not <code>null</code>.
+     * Throws an {@link IllegalArgumentException} with the provided message if the provided reference is not {@code null}.
+     *
+     * @param reference the reference
+     * @param message   the message
+     * @param <T>       the reference type
+     * @throws IllegalArgumentException if the provided reference is not {@code null}
+     */
+    @Contract("!null, _ -> fail")
+    public static <T> void checkNull(@Nullable final T reference, @Nullable final String message) throws IllegalArgumentException {
+
+        if (reference != null)
+            throw new IllegalArgumentException(message != null ? message : DEFAULT_CHECK_NULL_MESSAGE);
+
+    }
+
+    /**
+     * Throws an {@link IllegalArgumentException} with the provided message if the provided reference is not {@code null}.
      *
      * @param reference the reference
      * @param message   the message
      * @param values    the message placeholder values
      * @param <T>       the reference type
-     * @throws IllegalArgumentException if the provided reference is not <code>null</code>
+     * @throws IllegalArgumentException if the provided reference is not {@code null}
      */
     @Contract("!null, _, _ -> fail")
     public static <T> void checkNull(@Nullable final T reference, @Nullable final String message, @NotNull final Object... values) throws IllegalArgumentException {
@@ -80,10 +112,10 @@ public final class Preconditions {
     }
 
     /**
-     * Throws an {@link IllegalStateException} if the provided state is <code>false</code>.
+     * Throws an {@link IllegalStateException} if the provided state is {@code false}.
      *
      * @param state the state
-     * @throws IllegalStateException if the provided state is <code>false</code>
+     * @throws IllegalStateException if the provided state is {@code false}
      */
     @Contract("false -> fail")
     public static void checkState(final boolean state) throws IllegalStateException {
@@ -94,12 +126,27 @@ public final class Preconditions {
     }
 
     /**
-     * Throws an {@link IllegalStateException} with the provided message if the provided state is <code>false</code>.
+     * Throws an {@link IllegalStateException} with the provided message if the provided state is {@code false}.
+     *
+     * @param state   the state
+     * @param message the message
+     * @throws IllegalStateException if the provided state is {@code false}
+     */
+    @Contract("false, _ -> fail")
+    public static void checkState(final boolean state, @Nullable final String message) throws IllegalStateException {
+
+        if (!state)
+            throw new IllegalStateException(message != null ? message : DEFAULT_CHECK_STATE_MESSAGE);
+
+    }
+
+    /**
+     * Throws an {@link IllegalStateException} with the provided message if the provided state is {@code false}.
      *
      * @param state   the state
      * @param message the message
      * @param values  the message placeholder values
-     * @throws IllegalStateException if the provided state is <code>false</code>
+     * @throws IllegalStateException if the provided state is {@code false}
      */
     @Contract("false, _, _ -> fail")
     public static void checkState(final boolean state, @Nullable final String message, @NotNull final Object... values) throws IllegalStateException {
@@ -110,10 +157,10 @@ public final class Preconditions {
     }
 
     /**
-     * Throws an {@link IllegalArgumentException} if the provided expression is <code>false</code>.
+     * Throws an {@link IllegalArgumentException} if the provided expression is {@code false}.
      *
      * @param expression the expression
-     * @throws IllegalArgumentException if the provided expression is <code>false</code>
+     * @throws IllegalArgumentException if the provided expression is {@code false}
      */
     @Contract("false -> fail")
     public static void checkArgument(final boolean expression) throws IllegalArgumentException {
@@ -124,13 +171,27 @@ public final class Preconditions {
     }
 
     /**
-     * Throws an {@link IllegalArgumentException} with the provided message if the provided expression is
-     * <code>false</code>.
+     * Throws an {@link IllegalArgumentException} with the provided message if the provided expression is {@code false}.
+     *
+     * @param expression the expression
+     * @param message    the message
+     * @throws IllegalArgumentException if the provided expression is {@code false}
+     */
+    @Contract("false, _ -> fail")
+    public static void checkArgument(final boolean expression, @Nullable final String message) throws IllegalArgumentException {
+
+        if (!expression)
+            throw new IllegalArgumentException(message != null ? message : DEFAULT_CHECK_ARGUMENT_MESSAGE);
+
+    }
+
+    /**
+     * Throws an {@link IllegalArgumentException} with the provided message if the provided expression is {@code false}.
      *
      * @param expression the expression
      * @param message    the message
      * @param values     the message placeholder values
-     * @throws IllegalArgumentException if the provided expression is <code>false</code>
+     * @throws IllegalArgumentException if the provided expression is {@code false}
      */
     @Contract("false, _, _ -> fail")
     public static void checkArgument(final boolean expression, @Nullable final String message, @NotNull final Object... values) throws IllegalArgumentException {
